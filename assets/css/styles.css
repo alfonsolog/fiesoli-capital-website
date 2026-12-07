@@ -256,3 +256,11 @@ a:hover { color: #2E4410; }
   .qualify-glow { animation: none; }
   .btn, .card, .choices span { transition: none; }
 }
+
+/* WhatsApp */
+.btn--wa { align-self: flex-start; margin-top: 8px; background: #25D366; color: #0B2B17; min-height: 44px; padding: 0 20px; font-size: 15px; }
+.btn--wa:hover { color: #0B2B17; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37, 211, 102, .35); }
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); transition: transform .2s; }
+.wa-float:hover { color: #fff; transform: scale(1.06); }
+.form-msg a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }

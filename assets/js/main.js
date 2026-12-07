@@ -11,6 +11,11 @@
       if (a) a.setAttribute("href", tel);
     });
   }
+  var waBase = cfg.whatsapp ? "https://wa.me/" + String(cfg.whatsapp).replace(/\D/g, "") : "";
+  document.querySelectorAll('[data-config="whatsapp"]').forEach(function (el) {
+    if (waBase) { el.setAttribute("href", waBase + "?text=" + encodeURIComponent("Hi Fiesoli Capital, I'd like to learn about business funding.")); }
+    else { el.hidden = true; }
+  });
   if (cfg.email) {
     document.querySelectorAll('[data-config="email"]').forEach(function (el) {
       el.textContent = cfg.email;
@@ -125,6 +130,32 @@
       }
       var data = { source: "fiesolicapital.com", form: "application", submitted_at: new Date().toISOString(), qualify_tool: state };
       new FormData(form).forEach(function (v, k) { data[k] = v; });
+
+      /* No endpoint configured: hand the application to WhatsApp so the lead is never lost */
+      if (!cfg.formEndpoint && waBase) {
+        var text = [
+          "New funding application — fiesolicapital.com",
+          "Name: " + data.full_name,
+          "Business: " + data.business_name,
+          "Phone: " + data.phone,
+          "Email: " + data.email,
+          "Time in business: " + data.time_in_business,
+          "Monthly revenue: " + data.monthly_revenue,
+          "Amount needed: " + data.amount_needed,
+          "Industry: " + data.industry
+        ].join("\n");
+        var url = waBase + "?text=" + encodeURIComponent(text);
+        var win = window.open(url, "_blank");
+        if (win) { try { win.opener = null; } catch (err) {} } else { window.location.href = url; }
+        msg.className = "form-msg is-ok";
+        msg.innerHTML = "";
+        msg.appendChild(document.createTextNode("WhatsApp opened with your details — press Send to submit your application. "));
+        var again = document.createElement("a");
+        again.href = url; again.target = "_blank"; again.rel = "noopener"; again.textContent = "Open WhatsApp again";
+        msg.appendChild(again);
+        return;
+      }
+
       var submit = form.querySelector('button[type="submit"]');
       submit.disabled = true;
       msg.className = "form-msg";
@@ -148,6 +179,11 @@
       var input = nl.querySelector("input");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) { input.focus(); return; }
       var b = nl.querySelector("button");
+      if (!cfg.formEndpoint && cfg.email) {
+        window.location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent("Subscribe: funding tips") + "&body=" + encodeURIComponent("Please add " + input.value + " to the Fiesoli Capital newsletter.");
+        b.textContent = "Thanks ✓";
+        return;
+      }
       send({ source: "fiesolicapital.com", form: "newsletter", email: input.value, submitted_at: new Date().toISOString() })
         .then(function () { b.textContent = "Subscribed ✓"; input.value = ""; })
         .catch(function () { b.textContent = "Try again"; });

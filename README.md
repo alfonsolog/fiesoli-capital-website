@@ -33,8 +33,9 @@ Edit `assets/js/config.js`:
 | Setting | What it does |
 |---|---|
 | `phone` | Shown in the header and apply section; sets the click-to-call link |
+| `whatsapp` | Digits only, e.g. `14752186555`; WhatsApp buttons and the no-endpoint form fallback |
 | `email` | Shown in the apply section; sets the mailto link |
-| `formEndpoint` | URL that receives the application and newsletter forms as JSON (POST). Works with Formspree, Make/Zapier, n8n or a CRM webhook. Empty = demo mode (nothing is sent) |
+| `formEndpoint` | URL that receives the application and newsletter forms as JSON (POST). Works with Formspree, Make/Zapier, n8n or a CRM webhook. Empty = the application opens in WhatsApp pre-filled, sent to the `whatsapp` number |
 
 The application payload includes every form field plus the answers from the "Check if you qualify" tool.
 
@@ -54,13 +55,14 @@ Fonts (Google Fonts): **Cinzel** for headlines, **Manrope** for body text.
 
 ## Before launch
 
-- [ ] Phone, email and address in `config.js`
+- [x] Phone / WhatsApp and email in `config.js`
+- [ ] Business address
 - [ ] Confirm the funding programs and their ranges (cards show `[RANGE]`)
 - [ ] Confirm minimum time in business (6+ vs 3+ months)
 - [ ] Replace the 3 review placeholders with verified client reviews
 - [ ] Consent text (`[LEGAL CONSENT TEXT]`) and state licensing / disclosures (`[STATE LICENSING & DISCLOSURES]`)
 - [ ] Privacy policy and terms pages
-- [ ] Set `formEndpoint` and test a submission end to end
+- [ ] Set `formEndpoint` (CRM) and test a submission end to end — until then applications arrive on WhatsApp
 
 ## Deploy
 
