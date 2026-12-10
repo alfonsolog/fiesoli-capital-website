@@ -211,6 +211,14 @@ a:hover { color: #2E4410; }
 .deal__loc { color: var(--gold-glow); }
 .deal__loc::before { content: "\25CF"; font-size: 8px; vertical-align: middle; margin-right: 6px; color: var(--olive-glow); }
 
+.deals__cta { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.btn--ig { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); gap: 8px; }
+.btn--ig:hover { color: var(--ink); box-shadow: 0 0 0 1px var(--gold); }
+.btn--ig svg, .footer__social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; }
+.footer__social { margin-top: 14px; }
+.footer__social a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); color: #fff; font-weight: 700; font-size: 14px; }
+.footer__social a:hover { border-color: var(--gold-glow); color: var(--gold-glow); }
+
 /* FAQ */
 .faq { display: flex; flex-direction: column; gap: 12px; }
 .faq details { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px #DDE4CA; }
