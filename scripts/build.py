@@ -64,8 +64,8 @@ def page(body, meta):
         "path": meta.get("path", "/"),
         "og_type": meta.get("og_type", "website"),
         "body_class": meta.get("body_class", ""),
-        "extra_head": meta.get("extra_head", ""),
-        "extra_scripts": meta.get("extra_scripts", ""),
+        "extra_head": meta.get("extra_head", "").replace("{{version}}", VERSION),
+        "extra_scripts": meta.get("extra_scripts", "").replace("{{version}}", VERSION),
         "version": VERSION,
     }
     full = partial("head") + partial("header") + body + partial("footer")

@@ -43,8 +43,21 @@ Posts dated in the future are skipped until that date. A scheduled agent publish
 
 ## Application
 
-All "Apply now" buttons go to `/apply.html`, which embeds the Jotform application
-(https://form.jotform.com/260595012644051). Submissions arrive in Fiesoli's Jotform account.
+All "Apply now" buttons go to `/apply.html`, a native 4-step application (business, owner,
+financials, documents + signature) built from the old Jotform fields.
+
+On submit the browser sends the answers, the uploaded documents (20 MB max) and the
+signature to a Google Apps Script web app (`integrations/apps-script/Code.gs`) that:
+
+1. builds a branded PDF of the application,
+2. saves the PDF and documents in Drive → "Fiesoli Capital Applications/<date> <business> <ref>",
+3. emails the PDF and documents to info@fiesolicapital.com (SSN masked in the email body),
+4. sends the applicant a confirmation with their reference number.
+
+Deploy: sign in to script.google.com as info@fiesolicapital.com → New project → paste `Code.gs` →
+run `authorize` once → Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone) →
+copy the `/exec` URL into `applyEndpoint` in `assets/js/config.js`. To update the script later, use
+Deploy → Manage deployments → edit → New version, so the URL stays the same.
 
 ## Configure
 
@@ -55,6 +68,7 @@ Edit `assets/js/config.js`:
 | `phone` | Shown in the header and apply section; sets the click-to-call link |
 | `whatsapp` | Digits only, e.g. `14752186555`; WhatsApp buttons and the no-endpoint form fallback |
 | `email` | Shown in the apply section; sets the mailto link |
+| `applyEndpoint` | Apps Script web app URL that receives the full application and emails the PDF (see Application) |
 | `formEndpoint` | URL that receives the application and newsletter forms as JSON (POST). Works with Formspree, Make/Zapier, n8n or a CRM webhook. Empty = the application opens in WhatsApp pre-filled, sent to the `whatsapp` number |
 
 The application payload includes every form field plus the answers from the "Check if you qualify" tool.

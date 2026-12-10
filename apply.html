@@ -72,8 +72,8 @@
     <aside class="apply-side">
       <div class="apply-card">
         <h2 class="h">4 quick steps</h2>
-        <ol class="apply-steps">
-          <li><span>1</span><div><b>Business information</b><small>Legal name, address, EIN, industry</small></div></li>
+        <ol class="apply-steps" id="steps-nav">
+          <li class="is-current"><span>1</span><div><b>Business information</b><small>Legal name, address, EIN, industry</small></div></li>
           <li><span>2</span><div><b>Owner information</b><small>Primary owner / guarantor details</small></div></li>
           <li><span>3</span><div><b>Financial information</b><small>Monthly revenue, amount needed, banking</small></div></li>
           <li><span>4</span><div><b>Documents &amp; signature</b><small>Upload statements and sign</small></div></li>
@@ -97,10 +97,125 @@
       </div>
     </aside>
 
-    <div class="apply-frame">
-      <iframe id="JotFormIFrame-260595012644051" title="Fiesoli Capital – Commercial Funding Application" src="https://form.jotform.com/260595012644051" allow="geolocation; microphone; camera; fullscreen" allowtransparency="true" scrolling="no"></iframe>
-      <p class="fine center">Trouble loading the form? <a href="https://form.jotform.com/260595012644051" target="_blank" rel="noopener">Open the application in a new tab</a>.</p>
-      <p class="fine center">Your information is sent through an encrypted form and shared only with Fiesoli Capital and its funding partners to evaluate your request. See our <a href="/privacy.html">privacy policy</a>.</p>
+    <div class="appform-wrap">
+      <form class="appform" id="appform" novalidate autocomplete="on">
+        <div class="appform__progress" aria-hidden="true"><span id="appform-bar"></span></div>
+        <p class="appform__count" id="appform-count">Step 1 of 4</p>
+
+        <!-- Step 1 -->
+        <fieldset class="appstep is-active" data-step="1">
+          <legend class="h">Business information</legend>
+          <div class="agrid">
+            <label class="span2">Legal business name <em>*</em><input name="legal_business_name" autocomplete="organization" required></label>
+            <label class="span2">DBA <small>(if applicable)</small><input name="dba"></label>
+            <label class="span2">Business address <em>*</em><input name="business_address" autocomplete="street-address" required></label>
+            <label>City <em>*</em><input name="business_city" autocomplete="address-level2" required></label>
+            <label>State <em>*</em><select name="business_state" required data-states></select></label>
+            <label>ZIP code <em>*</em><input name="business_zip" inputmode="numeric" maxlength="10" pattern="\d{5}(-\d{4})?" autocomplete="postal-code" required></label>
+            <label>Business phone <em>*</em><input name="business_phone" type="tel" autocomplete="tel" data-mask="phone" required></label>
+            <label>Business email <em>*</em><input name="business_email" type="email" autocomplete="email" required></label>
+            <label>EIN <em>*</em><input name="ein" inputmode="numeric" placeholder="12-3456789" data-mask="ein" pattern="\d{2}-\d{7}" required></label>
+            <label class="span2">Industry <em>*</em>
+              <select name="industry" required>
+                <option value="">Select…</option><option>Restaurant &amp; food</option><option>Construction</option><option>Trucking &amp; transport</option><option>Retail</option><option>Healthcare</option><option>Auto repair</option><option>Beauty &amp; salons</option><option>E-commerce</option><option>Manufacturing</option><option>Professional services</option><option>Real estate</option><option>Wholesale &amp; distribution</option><option>Other</option>
+              </select></label>
+          </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="appstep" data-step="2">
+          <legend class="h">Owner information</legend>
+          <p class="appstep__sub">Primary owner / guarantor details</p>
+          <div class="agrid">
+            <label class="span2">Full name (owner) <em>*</em><input name="owner_name" autocomplete="name" required></label>
+            <label>Date of birth <em>*</em><input name="owner_dob" type="date" required></label>
+            <label>SSN / ITIN <em>*</em><input name="owner_ssn" inputmode="numeric" placeholder="123-45-6789" data-mask="ssn" pattern="\d{3}-\d{2}-\d{4}" autocomplete="off" required></label>
+            <label>Ownership % <em>*</em><input name="owner_ownership" type="number" min="1" max="100" step="1" inputmode="numeric" required></label>
+            <label>Phone number <em>*</em><input name="owner_phone" type="tel" autocomplete="tel" data-mask="phone" required></label>
+            <label class="span2">Home address <em>*</em><input name="owner_address" autocomplete="street-address" placeholder="Street, city, state, ZIP" required></label>
+            <label class="span2">Email <em>*</em><input name="owner_email" type="email" autocomplete="email" required></label>
+          </div>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset class="appstep" data-step="3">
+          <legend class="h">Business financial information</legend>
+          <h3 class="appstep__group">Revenue</h3>
+          <div class="agrid">
+            <label>Monthly revenue <em>*</em><span class="money"><input name="monthly_revenue" inputmode="numeric" data-mask="money" placeholder="25,000" required></span></label>
+            <label>Amount required <em>*</em><span class="money"><input name="amount_required" inputmode="numeric" data-mask="money" placeholder="100,000" data-min="5000" data-max="5000000" required></span><small>$5,000 – $5,000,000</small></label>
+            <label class="span2">Time in business <em>*</em>
+              <select name="time_in_business" required>
+                <option value="">Select…</option><option>3–6 months</option><option>6–12 months</option><option>1–2 years</option><option>2–3 years</option><option>3+ years</option>
+              </select><small>How long has your business been operating?</small></label>
+          </div>
+          <h3 class="appstep__group">Banking</h3>
+          <div class="agrid">
+            <label class="span2">Business bank name <em>*</em><input name="bank_name" required></label>
+            <div class="span2 achoice" role="radiogroup" aria-labelledby="bank-active-l">
+              <span id="bank-active-l">Do you have an active business bank account? <em>*</em></span>
+              <label class="radio"><input type="radio" name="bank_active" value="Yes" required> Yes</label>
+              <label class="radio"><input type="radio" name="bank_active" value="No"> No</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 4 -->
+        <fieldset class="appstep" data-step="4">
+          <legend class="h">Document upload</legend>
+          <div class="drop" data-drop="bank_statements">
+            <span class="drop__label">Last 3–4 bank statements <em>*</em></span>
+            <label class="drop__zone"><input type="file" name="bank_statements" accept=".pdf,image/*" multiple data-required>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
+              <b>Browse files</b><span>or drag and drop · PDF or images</span></label>
+            <ul class="drop__files"></ul>
+          </div>
+          <div class="drop" data-drop="id_document">
+            <span class="drop__label">Driver license / passport <em>*</em></span>
+            <label class="drop__zone"><input type="file" name="id_document" accept=".pdf,image/*" data-required>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
+              <b>Browse files</b><span>or drag and drop · PDF or image</span></label>
+            <ul class="drop__files"></ul>
+          </div>
+          <div class="drop" data-drop="voided_check">
+            <span class="drop__label">Voided check <small>(optional)</small></span>
+            <label class="drop__zone"><input type="file" name="voided_check" accept=".pdf,image/*">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
+              <b>Browse files</b><span>or drag and drop · PDF or image</span></label>
+            <ul class="drop__files"></ul>
+          </div>
+          <p class="fine">Up to 20 MB in total.</p>
+
+          <div class="agrid">
+            <div class="span2 sig">
+              <span class="drop__label" id="sig-l">Applicant signature <em>*</em></span>
+              <canvas id="sig" width="600" height="180" aria-labelledby="sig-l" role="img"></canvas>
+              <button type="button" class="sig__clear" id="sig-clear">Clear</button>
+            </div>
+            <label>Date <em>*</em><input name="signature_date" type="date" required></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="authorization" required>
+            <span>By signing, I authorize Fiesoli Capital and its funding partners to obtain consumer and business credit reports, verify the information provided and share this application with funding sources for evaluation. I agree to be contacted by phone, text or email about my request and accept the <a href="/privacy.html" target="_blank">privacy policy</a>.</span></label>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+
+        <div class="appform__err" id="appform-err" role="alert"></div>
+        <div class="appform__nav">
+          <button type="button" class="btn btn--light" id="app-back" hidden>Back</button>
+          <button type="button" class="btn btn--gold" id="app-next">Next</button>
+          <button type="submit" class="btn btn--gold" id="app-submit" hidden>Submit application</button>
+        </div>
+      </form>
+
+      <div class="appdone" id="appdone" hidden tabindex="-1">
+        <img src="/assets/img/emblem.webp" alt="" width="90" height="109">
+        <h2 class="h">Application received</h2>
+        <p>Thank you. A Fiesoli Capital advisor will review your application and contact you shortly — usually in less than 24 hours.</p>
+        <p class="appdone__ref">Reference: <b id="appdone-ref"></b></p>
+        <a class="btn btn--gold" href="/">Back to home</a>
+      </div>
+
+      <p class="fine center">Your information is sent over an encrypted connection directly to Fiesoli Capital and shared only with its funding partners to evaluate your request. See our <a href="/privacy.html">privacy policy</a>.</p>
     </div>
   </div>
 </section>
@@ -138,6 +253,6 @@
 
 <script src="/assets/js/config.js?v=20261210"></script>
 <script src="/assets/js/main.js?v=20261210"></script>
-<script src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script><script>try{window.jotformEmbedHandler("iframe[id='JotFormIFrame-260595012644051']","https://form.jotform.com/")}catch(e){}</script>
+<script src="/assets/js/apply.js?v=20261210"></script>
 </body>
 </html>

@@ -89,6 +89,13 @@
       if (select.options[i].text.replace(/\s/g, "") === text.replace(/\s/g, "")) { select.selectedIndex = i; return; }
     }
   };
+  if (cont && amt) {
+    cont.addEventListener("click", function () {
+      var tibText = { "3to6": "3–6 months", "6to12": "6–12 months", "1to3": "1–2 years", "3p": "3+ years" };
+      var t = q.querySelector('input[name="tib"]:checked');
+      cont.href = "/apply.html?amount=" + AMOUNTS[+amt.value] + (t ? "&tib=" + encodeURIComponent(tibText[t.value]) : "");
+    });
+  }
   if (cont && form) {
     cont.addEventListener("click", function () {
       var tibMap = { "3–6 months": "3–6 months", "6–12 months": "6–12 months", "1–3 years": "1–2 years", "3 years +": "2+ years" };
