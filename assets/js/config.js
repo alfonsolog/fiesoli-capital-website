@@ -10,5 +10,7 @@ window.FIESOLI_CONFIG = {
   phone: "+1 (475) 218-6555",
   whatsapp: "14752186555",
   email: "info@fiesolicapital.com",
-  formEndpoint: ""
+  formEndpoint: "",
+  // Google Apps Script web app (sales@fiesolicapital.com) that emails the full application as a PDF
+  applyEndpoint: "https://script.google.com/macros/s/AKfycbz0gz6uv5ZQh0JPEe4n_YgxhzI2tAWRPK4-TR9XXrOSM7_7RRezwNU3IMgwZ9524VYM9w/exec"
 };

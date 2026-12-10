@@ -51,10 +51,10 @@ signature to a Google Apps Script web app (`integrations/apps-script/Code.gs`) t
 
 1. builds a branded PDF of the application,
 2. saves the PDF and documents in Drive → "Fiesoli Capital Applications/<date> <business> <ref>",
-3. emails the PDF and documents to info@fiesolicapital.com (SSN masked in the email body),
+3. emails the PDF and documents to sales@ and info@fiesolicapital.com (SSN masked in the email body),
 4. sends the applicant a confirmation with their reference number.
 
-Deploy: sign in to script.google.com as info@fiesolicapital.com → New project → paste `Code.gs` →
+Deploy: sign in to script.google.com as sales@fiesolicapital.com (project "Fiesoli Capital - Application Receiver") → New project → paste `Code.gs` →
 run `authorize` once → Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone) →
 copy the `/exec` URL into `applyEndpoint` in `assets/js/config.js`. To update the script later, use
 Deploy → Manage deployments → edit → New version, so the URL stays the same.

@@ -10,7 +10,8 @@
  * Deploy: Deploy > New deployment > Web app · Execute as: Me · Who has access: Anyone.
  * Put the web app URL in assets/js/config.js -> applyEndpoint.
  */
-var NOTIFY_TO = "info@fiesolicapital.com";
+var NOTIFY_TO = "sales@fiesolicapital.com,info@fiesolicapital.com"; // comma-separated
+var REPLY_TO = "info@fiesolicapital.com";  // where applicant replies go
 var DRIVE_FOLDER = "Fiesoli Capital Applications";
 var LOGO_URL = "https://www.fiesolicapital.com/assets/img/logo.png";
 var MAX_EMAIL_ATTACH = 22 * 1024 * 1024; // Gmail limit is 25 MB
@@ -89,7 +90,7 @@ function doPost(e) {
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.owner_email)) {
       MailApp.sendEmail({
         to: f.owner_email,
-        replyTo: NOTIFY_TO,
+        replyTo: REPLY_TO,
         subject: "We received your application — Fiesoli Capital",
         htmlBody: '<div style="font-family:Arial,sans-serif;color:#17210A;line-height:1.6">' +
           "<p>Hi " + esc_(String(f.owner_name).split(" ")[0]) + ",</p>" +
