@@ -199,6 +199,18 @@ a:hover { color: #2E4410; }
 .review figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
 .chip { padding: 4px 10px; border-radius: 999px; background: var(--mist); color: var(--olive); }
 
+/* Recently funded */
+.deal { margin: 0; position: relative; overflow: hidden; padding: 30px 28px 26px; border-radius: var(--radius); background: radial-gradient(120% 90% at 100% 0%, #3D5A1A 0%, #24330E 45%, #17210A 100%); color: #fff; box-shadow: 0 0 0 1px rgba(201,154,44,.35), 0 18px 44px rgba(23,33,10,.22); display: flex; flex-direction: column; gap: 6px; }
+.deal::after { content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold-glow), transparent); }
+.deal__tag { align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: rgba(141,179,58,.16); color: #C9E08F; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+.deal__amt { font-family: var(--serif); font-size: clamp(40px, 4.4vw, 52px); line-height: 1.05; background: linear-gradient(180deg, #FCE7A6 0%, #F2C14E 45%, #C99A2C 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.deal__type { font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #fff; }
+.deal blockquote { margin: 14px 0 4px; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.78); }
+.deal figcaption { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
+.deal__ind { color: #fff; }
+.deal__loc { color: var(--gold-glow); }
+.deal__loc::before { content: "\25CF"; font-size: 8px; vertical-align: middle; margin-right: 6px; color: var(--olive-glow); }
+
 /* FAQ */
 .faq { display: flex; flex-direction: column; gap: 12px; }
 .faq details { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px #DDE4CA; }
