@@ -46,7 +46,7 @@
   }
 
   /* Qualify tool */
-  var AMOUNTS = [5e3, 1e4, 25e3, 5e4, 75e3, 1e5, 15e4, 25e4, 5e5, 75e4, 1e6, 2e6, 3e6, 4e6];
+  var AMOUNTS = [5e3, 1e4, 25e3, 5e4, 75e3, 1e5, 15e4, 25e4, 5e5, 75e4, 1e6, 2e6, 3e6, 4e6, 5e6];
   var fmt = function (a) { return a >= 1e6 ? "$" + a / 1e6 + "M" : "$" + a / 1e3 + "K"; };
   var q = document.getElementById("qualify");
   var amt = document.getElementById("amt");
@@ -63,18 +63,18 @@
     state = { tib: tib && tib.parentNode.textContent.trim(), rev: rev && rev.parentNode.textContent.trim(), amount: label };
     if (!tib || !rev) { verdict.textContent = "Pick your time in business and monthly revenue."; return; }
     var revOk = rev.value !== "lt10";
-    if (revOk && (tib.value === "6to12" || tib.value === "12p")) {
+    if (revOk && tib.value !== "3to6") {
       verdict.textContent = "You meet the basic requirements. Apply to see your " + label + " options.";
       verdict.classList.add("is-good");
-    } else if (revOk && tib.value === "3to6") {
-      verdict.textContent = "You may still qualify — some programs start at 3 months. Apply to check.";
-      verdict.classList.add("is-maybe");
+    } else if (revOk) {
+      verdict.textContent = "You qualify to apply if you've been in business 4+ months. Continue to see your " + label + " options.";
+      verdict.classList.add("is-good");
     } else {
-      verdict.textContent = "Most programs need 6+ months in business and $10K+ monthly revenue. Talk to an advisor about your options.";
+      verdict.textContent = "Most programs need 4+ months in business and $10K+ monthly revenue. Talk to an advisor about your options.";
       verdict.classList.add("is-maybe");
     }
   }
-  if (q) {
+  if (q && amt) {
     q.addEventListener("input", update);
     q.addEventListener("submit", function (e) { e.preventDefault(); });
     update();
@@ -91,10 +91,10 @@
   };
   if (cont && form) {
     cont.addEventListener("click", function () {
-      var tibMap = { "Under 3 months": "Less than 3 months", "3–6 months": "3–6 months", "6–12 months": "6–12 months", "1 year +": "1–2 years" };
+      var tibMap = { "3–6 months": "3–6 months", "6–12 months": "6–12 months", "1–3 years": "1–2 years", "3 years +": "2+ years" };
       var revMap = { "Under $10K": "Under $10K", "$10K–$25K": "$10K – $25K", "$25K–$100K": "$50K – $100K", "$100K +": "$100K – $250K" };
       var a = AMOUNTS[+amt.value];
-      var amtText = a <= 25e3 ? "$5K – $25K" : a <= 1e5 ? "$25K – $100K" : a <= 5e5 ? "$100K – $500K" : a <= 1e6 ? "$500K – $1M" : "$1M – $4M";
+      var amtText = a <= 25e3 ? "$5K – $25K" : a <= 1e5 ? "$25K – $100K" : a <= 5e5 ? "$100K – $500K" : a <= 1e6 ? "$500K – $1M" : "$1M – $5M";
       pick(form.time_in_business, tibMap[state.tib]);
       pick(form.monthly_revenue, revMap[state.rev]);
       pick(form.amount_needed, amtText);
@@ -169,6 +169,17 @@
         msg.textContent = "Something went wrong. Please try again or call us.";
       }).then(function () { submit.disabled = false; });
     });
+  }
+
+  /* Reveal animated sections when they scroll into view */
+  var reveal = document.querySelectorAll(".journey");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in-view"); io.unobserve(en.target); } });
+    }, { threshold: 0.35 });
+    reveal.forEach(function (el) { io.observe(el); });
+  } else {
+    reveal.forEach(function (el) { el.classList.add("in-view"); });
   }
 
   /* Newsletter */

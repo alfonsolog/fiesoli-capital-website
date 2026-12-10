@@ -1,0 +1,30 @@
+<main id="main">
+<article class="post">
+  <header class="doc-hero post-hero">
+    <div class="wrap wrap--narrow">
+      <a class="post__back" href="/blog/">← All articles</a>
+      <span class="chip chip--dark">{{category}}</span>
+      <h1 class="h">{{post_title}}</h1>
+      <p class="post__meta"><time datetime="{{date}}">{{date_human}}</time> · {{read_time}} min read · Fiesoli Capital</p>
+    </div>
+  </header>
+  <div class="doc wrap wrap--narrow post__body">
+    {{content}}
+    <aside class="post-cta">
+      <img src="/assets/img/emblem.webp" alt="" width="56" height="68">
+      <div>
+        <b>See what your business qualifies for</b>
+        <span>Working capital from $5K to $5M. No hard credit pull to apply.</span>
+      </div>
+      <a class="btn btn--gold" href="/apply.html">Apply now</a>
+    </aside>
+    <p class="fine">This article is for general information only and is not financial, legal or tax advice. Approval and funding amounts vary based on business performance.</p>
+  </div>
+</article>
+<section class="section section--mist">
+  <div class="wrap">
+    <div class="section__head"><h2 class="h">Keep reading</h2></div>
+    <div class="posts">{{related_cards}}</div>
+  </div>
+</section>
+</main>
