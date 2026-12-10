@@ -423,3 +423,4 @@ a.ccard:hover { color: var(--ink); transform: translateY(-2px); box-shadow: 0 0 
   .journey.in-view .journey__spark { animation: none; opacity: 0; }
   .journey__stat, .journey__node { transition: none; }
 }
+.fine.center, p.center { display: block; text-align: center; }
