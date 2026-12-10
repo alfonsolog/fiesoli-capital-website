@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.fiesolicapital.com/</loc></url>
   <url><loc>https://www.fiesolicapital.com/apply.html</loc></url>
-  <url><loc>https://www.fiesolicapital.com/blog/</loc></url>
+  <url><loc>https://www.fiesolicapital.com/</loc></url>
   <url><loc>https://www.fiesolicapital.com/privacy.html</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/apply.html</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/privacy.html</loc></url>
+  <url><loc>https://www.fiesolicapital.com/blog/</loc></url>
   <url><loc>https://www.fiesolicapital.com/blog/business-funding-application-checklist.html</loc></url>
   <url><loc>https://www.fiesolicapital.com/blog/equipment-financing-guide.html</loc></url>
   <url><loc>https://www.fiesolicapital.com/blog/line-of-credit-vs-working-capital.html</loc></url>
   <url><loc>https://www.fiesolicapital.com/blog/revenue-based-financing-explained.html</loc></url>
   <url><loc>https://www.fiesolicapital.com/blog/what-is-working-capital.html</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/blog/</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/blog/business-funding-application-checklist.html</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/blog/equipment-financing-guide.html</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/blog/line-of-credit-vs-working-capital.html</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/blog/revenue-based-financing-explained.html</loc></url>
+  <url><loc>https://www.fiesolicapital.com/es/blog/what-is-working-capital.html</loc></url>
 </urlset>

@@ -1,0 +1,173 @@
+---
+title: Solicitud de financiamiento para negocios | Fiesoli Capital
+description: Complete la solicitud segura de financiamiento comercial de Fiesoli Capital. Capital de trabajo de $5,000 a $5,000,000 con decisiones en menos de 24 horas.
+path: /es/apply.html
+alt: /apply.html
+out: es/apply.html
+lang: es
+og_type: website
+body_class: page-apply
+extra_scripts: <script src="/assets/js/apply.js?v={{version}}"></script>
+---
+<main id="main">
+<section class="apply-hero">
+  <div class="wrap">
+    <span class="pill"><span class="pill__dot"></span>Solicitud segura · unos 10 minutos</span>
+    <h1 class="h">Solicitud de <span class="glow-gold">financiamiento comercial</span></h1>
+    <p class="lead">Capital de trabajo de $5,000 a $5,000,000. Decisiones en menos de 24 horas. Sin consulta dura de crédito para aplicar.</p>
+  </div>
+</section>
+
+<section class="apply-body">
+  <div class="wrap apply-layout">
+    <aside class="apply-side">
+      <div class="apply-card">
+        <h2 class="h">4 pasos rápidos</h2>
+        <ol class="apply-steps" id="steps-nav">
+          <li class="is-current"><span>1</span><div><b>Información del negocio</b><small>Nombre legal, dirección, EIN, industria</small></div></li>
+          <li><span>2</span><div><b>Información del dueño</b><small>Datos del dueño principal / garante</small></div></li>
+          <li><span>3</span><div><b>Información financiera</b><small>Ingresos mensuales, monto, banco</small></div></li>
+          <li><span>4</span><div><b>Documentos y firma</b><small>Suba sus estados de cuenta y firme</small></div></li>
+        </ol>
+      </div>
+      <div class="apply-card apply-card--light">
+        <h2 class="h">Tenga listo</h2>
+        <ul class="reqs reqs--compact">
+          <li>Últimos 3–4 estados de cuenta bancarios del negocio</li>
+          <li>Licencia de conducir o pasaporte</li>
+          <li>EIN del negocio</li>
+          <li>Cheque anulado (opcional)</li>
+        </ul>
+      </div>
+      <div class="apply-card apply-card--light apply-help">
+        <h2 class="h">¿Preguntas?</h2>
+        <p>Hable con un asesor antes de aplicar. Le atendemos en español.</p>
+        <a href="tel:+14752186555" data-config="phone">+1 (475) 218-6555</a>
+        <a class="btn btn--wa" href="https://wa.me/14752186555" data-config="whatsapp" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>
+        <small>Lun–Vie 8:00am–6:00pm ET · Sáb 9:00am–1:00pm ET</small>
+      </div>
+    </aside>
+
+    <div class="appform-wrap">
+      <form class="appform" id="appform" novalidate autocomplete="on">
+        <div class="appform__progress" aria-hidden="true"><span id="appform-bar"></span></div>
+        <p class="appform__count" id="appform-count">Paso 1 de 4</p>
+
+        <!-- Step 1 -->
+        <fieldset class="appstep is-active" data-step="1">
+          <legend class="h">Información del negocio</legend>
+          <div class="agrid">
+            <label class="span2">Nombre legal del negocio <em>*</em><input name="legal_business_name" autocomplete="organization" required></label>
+            <label class="span2">DBA <small>(si aplica)</small><input name="dba"></label>
+            <label class="span2">Dirección del negocio <em>*</em><input name="business_address" autocomplete="street-address" required></label>
+            <label>Ciudad <em>*</em><input name="business_city" autocomplete="address-level2" required></label>
+            <label>Estado <em>*</em><select name="business_state" required data-states></select></label>
+            <label>Código postal <em>*</em><input name="business_zip" inputmode="numeric" maxlength="10" pattern="\d{5}(-\d{4})?" autocomplete="postal-code" required></label>
+            <label>Teléfono del negocio <em>*</em><input name="business_phone" type="tel" autocomplete="tel" data-mask="phone" required></label>
+            <label>Correo del negocio <em>*</em><input name="business_email" type="email" autocomplete="email" required></label>
+            <label>EIN <em>*</em><input name="ein" inputmode="numeric" placeholder="12-3456789" data-mask="ein" pattern="\d{2}-\d{7}" required></label>
+            <label class="span2">Industria <em>*</em>
+              <select name="industry" required>
+                <option value="">Seleccione…</option><option value="Restaurant &amp; food">Restaurantes y comida</option><option value="Construction">Construcción</option><option value="Trucking &amp; transport">Transporte y camiones</option><option value="Retail">Comercio minorista</option><option value="Healthcare">Salud</option><option value="Auto repair">Taller mecánico</option><option value="Beauty &amp; salons">Belleza y salones</option><option value="E-commerce">Comercio electrónico</option><option value="Manufacturing">Manufactura</option><option value="Professional services">Servicios profesionales</option><option value="Real estate">Bienes raíces</option><option value="Wholesale &amp; distribution">Mayoreo y distribución</option><option value="Other">Otra</option>
+              </select></label>
+          </div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="appstep" data-step="2">
+          <legend class="h">Información del dueño</legend>
+          <p class="appstep__sub">Datos del dueño principal / garante</p>
+          <div class="agrid">
+            <label class="span2">Nombre completo (dueño) <em>*</em><input name="owner_name" autocomplete="name" required></label>
+            <label>Fecha de nacimiento <em>*</em><input name="owner_dob" type="date" required></label>
+            <label>SSN / ITIN <em>*</em><input name="owner_ssn" inputmode="numeric" placeholder="123-45-6789" data-mask="ssn" pattern="\d{3}-\d{2}-\d{4}" autocomplete="off" required></label>
+            <label>% de propiedad <em>*</em><input name="owner_ownership" type="number" min="1" max="100" step="1" inputmode="numeric" required></label>
+            <label>Teléfono <em>*</em><input name="owner_phone" type="tel" autocomplete="tel" data-mask="phone" required></label>
+            <label class="span2">Dirección residencial <em>*</em><input name="owner_address" autocomplete="street-address" placeholder="Calle, ciudad, estado, código postal" required></label>
+            <label class="span2">Correo electrónico <em>*</em><input name="owner_email" type="email" autocomplete="email" required></label>
+          </div>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset class="appstep" data-step="3">
+          <legend class="h">Información financiera del negocio</legend>
+          <h3 class="appstep__group">Ingresos</h3>
+          <div class="agrid">
+            <label>Ingresos mensuales <em>*</em><span class="money"><input name="monthly_revenue" inputmode="numeric" data-mask="money" placeholder="25,000" required></span></label>
+            <label>Monto requerido <em>*</em><span class="money"><input name="amount_required" inputmode="numeric" data-mask="money" placeholder="100,000" data-min="5000" data-max="5000000" required></span><small>$5,000 – $5,000,000</small></label>
+            <label class="span2">Tiempo en el negocio <em>*</em>
+              <select name="time_in_business" required>
+                <option value="">Seleccione…</option><option value="3–6 months">3–6 meses</option><option value="6–12 months">6–12 meses</option><option value="1–2 years">1–2 años</option><option value="2–3 years">2–3 años</option><option value="3+ years">3+ años</option>
+              </select><small>¿Cuánto tiempo lleva operando su negocio?</small></label>
+          </div>
+          <h3 class="appstep__group">Banco</h3>
+          <div class="agrid">
+            <label class="span2">Nombre del banco del negocio <em>*</em><input name="bank_name" required></label>
+            <div class="span2 achoice" role="radiogroup" aria-labelledby="bank-active-l">
+              <span id="bank-active-l">¿Tiene una cuenta bancaria comercial activa? <em>*</em></span>
+              <label class="radio"><input type="radio" name="bank_active" value="Yes" required> Sí</label>
+              <label class="radio"><input type="radio" name="bank_active" value="No"> No</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 4 -->
+        <fieldset class="appstep" data-step="4">
+          <legend class="h">Documentos</legend>
+          <div class="drop" data-drop="bank_statements">
+            <span class="drop__label">Últimos 3–4 estados de cuenta bancarios <em>*</em></span>
+            <label class="drop__zone"><input type="file" name="bank_statements" accept=".pdf,image/*" multiple data-required>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
+              <b>Buscar archivos</b><span>o arrastre y suelte · PDF o imágenes</span></label>
+            <ul class="drop__files"></ul>
+          </div>
+          <div class="drop" data-drop="id_document">
+            <span class="drop__label">Licencia de conducir / pasaporte <em>*</em></span>
+            <label class="drop__zone"><input type="file" name="id_document" accept=".pdf,image/*" data-required>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
+              <b>Buscar archivo</b><span>o arrastre y suelte · PDF o imagen</span></label>
+            <ul class="drop__files"></ul>
+          </div>
+          <div class="drop" data-drop="voided_check">
+            <span class="drop__label">Cheque anulado <small>(opcional)</small></span>
+            <label class="drop__zone"><input type="file" name="voided_check" accept=".pdf,image/*">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
+              <b>Buscar archivo</b><span>o arrastre y suelte · PDF o imagen</span></label>
+            <ul class="drop__files"></ul>
+          </div>
+          <p class="fine">Hasta 20 MB en total.</p>
+
+          <div class="agrid">
+            <div class="span2 sig">
+              <span class="drop__label" id="sig-l">Firma del solicitante <em>*</em></span>
+              <canvas id="sig" width="600" height="180" aria-labelledby="sig-l" role="img"></canvas>
+              <button type="button" class="sig__clear" id="sig-clear">Borrar</button>
+            </div>
+            <label>Fecha <em>*</em><input name="signature_date" type="date" required></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="authorization" required>
+            <span>Al firmar, autorizo a Fiesoli Capital y a sus socios de financiamiento a obtener reportes de crédito personales y comerciales, verificar la información proporcionada y compartir esta solicitud con proveedores de financiamiento para su evaluación. Acepto ser contactado por teléfono, mensaje de texto o correo electrónico sobre mi solicitud y acepto la <a href="/es/privacy.html" target="_blank">política de privacidad</a>.</span></label>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+
+        <div class="appform__err" id="appform-err" role="alert"></div>
+        <div class="appform__nav">
+          <button type="button" class="btn btn--light" id="app-back" hidden>Atrás</button>
+          <button type="button" class="btn btn--gold" id="app-next">Siguiente</button>
+          <button type="submit" class="btn btn--gold" id="app-submit" hidden>Enviar solicitud</button>
+        </div>
+      </form>
+
+      <div class="appdone" id="appdone" hidden tabindex="-1">
+        <img src="/assets/img/emblem.webp" alt="" width="90" height="109">
+        <h2 class="h">Solicitud recibida</h2>
+        <p>Gracias. Un asesor de Fiesoli Capital revisará su solicitud y le contactará pronto — normalmente en menos de 24 horas.</p>
+        <p class="appdone__ref">Referencia: <b id="appdone-ref"></b></p>
+        <a class="btn btn--gold" href="/es/">Volver al inicio</a>
+      </div>
+
+      <p class="fine center">Su información se envía por una conexión cifrada directamente a Fiesoli Capital y solo se comparte con sus socios de financiamiento para evaluar su solicitud. Vea nuestra <a href="/es/privacy.html">política de privacidad</a>.</p>
+    </div>
+  </div>
+</section>
+</main>

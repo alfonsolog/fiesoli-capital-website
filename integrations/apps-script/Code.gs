@@ -42,6 +42,7 @@ function doPost(e) {
     if (!f.legal_business_name || !f.owner_name || !f.owner_email) throw new Error("Missing required fields");
     var ref = String(body.reference || ("FC-" + new Date().getTime())).replace(/[^A-Z0-9-]/gi, "").slice(0, 30);
     var business = String(f.legal_business_name).slice(0, 80);
+    var es = body.lang === "es";
 
     // Documents
     var docs = (body.files || []).map(function (d, i) {
@@ -69,7 +70,7 @@ function doPost(e) {
     var html =
       '<div style="font-family:Arial,sans-serif;color:#17210A">' +
       '<h2 style="margin:0 0 8px">New funding application</h2>' +
-      '<p style="margin:0 0 16px;color:#4B5640">Reference <b>' + esc_(ref) + "</b></p>" +
+      '<p style="margin:0 0 16px;color:#4B5640">Reference <b>' + esc_(ref) + "</b>" + (es ? ' · <b style="color:#8A6512">Applied in SPANISH — reply in Spanish</b>' : "") + "</p>" +
       row_("Business", business) + row_("Owner", f.owner_name) + row_("Amount required", "$" + (f.amount_required || "")) +
       row_("Monthly revenue", "$" + (f.monthly_revenue || "")) + row_("Time in business", f.time_in_business) +
       row_("Industry", f.industry) + row_("Phone", f.owner_phone) + row_("Email", f.owner_email) +
@@ -80,7 +81,7 @@ function doPost(e) {
     MailApp.sendEmail({
       to: NOTIFY_TO,
       replyTo: f.owner_email,
-      subject: "New funding application — " + business + " — $" + (f.amount_required || "") + " (" + ref + ")",
+      subject: (es ? "[ES] " : "") + "New funding application — " + business + " — $" + (f.amount_required || "") + " (" + ref + ")",
       htmlBody: html,
       attachments: attachments,
       name: "Fiesoli Capital Website"
@@ -88,7 +89,18 @@ function doPost(e) {
 
     // Confirmation to applicant (no sensitive data)
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.owner_email)) {
-      MailApp.sendEmail({
+      MailApp.sendEmail(es ? {
+        to: f.owner_email,
+        replyTo: REPLY_TO,
+        subject: "Recibimos su solicitud — Fiesoli Capital",
+        htmlBody: '<div style="font-family:Arial,sans-serif;color:#17210A;line-height:1.6">' +
+          "<p>Hola " + esc_(String(f.owner_name).split(" ")[0]) + ",</p>" +
+          "<p>Gracias por aplicar con Fiesoli Capital. Recibimos su solicitud de financiamiento para <b>" + esc_(business) + "</b> (referencia <b>" + esc_(ref) + "</b>).</p>" +
+          "<p>Un asesor de financiamiento la revisará y le contactará pronto — normalmente en menos de 24 horas.</p>" +
+          "<p>¿Preguntas? Llámenos o escríbanos por WhatsApp al +1 (475) 218-6555, o responda a este correo. Le atendemos en español.</p>" +
+          "<p>— Fiesoli Capital</p></div>",
+        name: "Fiesoli Capital"
+      } : {
         to: f.owner_email,
         replyTo: REPLY_TO,
         subject: "We received your application — Fiesoli Capital",
@@ -124,7 +136,7 @@ function applicationHtml_(f, body, ref, docs) {
     '.legal{font-size:9pt;color:#4B5640;margin-top:14px}' +
     '</style></head><body>' +
     '<div class="top">' + logo + '<h1>Commercial Funding Application</h1>' +
-    '<div class="meta">Reference ' + esc_(ref) + ' · Submitted ' + esc_(submitted) + '</div></div>';
+    '<div class="meta">Reference ' + esc_(ref) + ' · Submitted ' + esc_(submitted) + (body.lang === "es" ? " · Applied in Spanish" : "") + '</div></div>';
   SECTIONS.forEach(function (s) {
     h += "<h2>" + esc_(s[0]) + "</h2><table>";
     s[1].forEach(function (kv) { h += '<tr><td class="k">' + esc_(kv[1]) + "</td><td>" + esc_(f[kv[0]] || "—") + "</td></tr>"; });

@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   var cfg = window.FIESOLI_CONFIG || {};
+  var ES = document.documentElement.lang === "es";
+  var T = function (en, es) { return ES ? es : en; };
   var form = document.getElementById("appform");
   if (!form) return;
 
@@ -22,7 +24,7 @@
 
   /* States + today's date */
   form.querySelectorAll("[data-states]").forEach(function (s) {
-    s.innerHTML = '<option value="">Select…</option>' + STATES.map(function (x) { return "<option>" + x + "</option>"; }).join("");
+    s.innerHTML = '<option value="">' + T("Select…", "Seleccione…") + '</option>' + STATES.map(function (x) { return "<option>" + x + "</option>"; }).join("");
   });
   var d = new Date();
   var today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -31,7 +33,7 @@
   /* Prefill from the qualify tool: /apply.html?amount=100000&tib=6–12 months */
   var qs = new URLSearchParams(location.search);
   if (qs.get("amount")) form.amount_required.value = Number(qs.get("amount")).toLocaleString("en-US");
-  if (qs.get("tib")) Array.prototype.forEach.call(form.time_in_business.options, function (o, i) { if (o.text === qs.get("tib")) form.time_in_business.selectedIndex = i; });
+  if (qs.get("tib")) Array.prototype.forEach.call(form.time_in_business.options, function (o, i) { if (o.value === qs.get("tib")) form.time_in_business.selectedIndex = i; });
 
   /* Input masks */
   function digits(v) { return v.replace(/\D/g, ""); }
@@ -51,7 +53,7 @@
     steps.forEach(function (s, n) { s.classList.toggle("is-active", n === i); });
     nav.forEach(function (li, n) { li.classList.toggle("is-current", n === i); li.classList.toggle("is-done", n < i); });
     bar.style.width = ((i + 1) / steps.length * 100) + "%";
-    count.textContent = "Step " + (i + 1) + " of " + steps.length;
+    count.textContent = T("Step ", "Paso ") + (i + 1) + T(" of ", " de ") + steps.length;
     back.hidden = i === 0;
     next.hidden = i === steps.length - 1;
     submit.hidden = i !== steps.length - 1;
@@ -82,7 +84,7 @@
     });
     if (i === steps.length - 1 && !signed) { document.getElementById("sig").classList.add("is-invalid"); bad.push(document.getElementById("sig")); }
     if (bad.length) {
-      err.textContent = "Please complete the highlighted fields.";
+      err.textContent = T("Please complete the highlighted fields.", "Por favor complete los campos resaltados.");
       if (bad[0].focus && bad[0].type !== "file") bad[0].focus();
       return false;
     }
@@ -108,7 +110,7 @@
       var label = document.createElement("span");
       label.textContent = f.name + " · " + (f.size / 1048576).toFixed(1) + " MB";
       var rm = document.createElement("button");
-      rm.type = "button"; rm.textContent = "Remove"; rm.setAttribute("aria-label", "Remove " + f.name);
+      rm.type = "button"; rm.textContent = T("Remove", "Quitar"); rm.setAttribute("aria-label", T("Remove ", "Quitar ") + f.name);
       rm.addEventListener("click", function () { files[name].splice(i, 1); renderFiles(name); });
       li.appendChild(label); li.appendChild(rm); ul.appendChild(li);
     });
@@ -119,7 +121,7 @@
     files[name] = multiple ? files[name].concat(added) : added.slice(0, 1);
     if (totalSize() > MAX_TOTAL) {
       files[name] = files[name].slice(0, files[name].length - added.length);
-      err.textContent = "Files are too large. Keep the total under 20 MB, or email large statements to " + (cfg.email || "us") + ".";
+      err.textContent = T("Files are too large. Keep the total under 20 MB, or email large statements to ", "Los archivos son muy grandes. Mantenga el total por debajo de 20 MB, o envíe los estados de cuenta grandes por correo a ") + (cfg.email || "") + ".";
     } else { err.textContent = ""; }
     renderFiles(name);
   }
@@ -176,7 +178,7 @@
     if (!validStep(current)) return;
     if (form.website.value) return; // spam trap
     if (!cfg.applyEndpoint) {
-      err.textContent = "Online submissions are being set up. Please call or WhatsApp us at " + (cfg.phone || "") + ".";
+      err.textContent = T("Online submissions are being set up. Please call or WhatsApp us at ", "Las solicitudes en línea se están configurando. Llámenos o escríbanos por WhatsApp al ") + (cfg.phone || "") + ".";
       return;
     }
     var fields = {};
@@ -186,12 +188,12 @@
     var list = [];
     Object.keys(files).forEach(function (k) { files[k].forEach(function (f) { f._field = k; list.push(f); }); });
     submit.disabled = true; back.disabled = true;
-    submit.textContent = "Sending…";
+    submit.textContent = T("Sending…", "Enviando…");
     err.textContent = "";
     Promise.all(list.map(toBase64)).then(function (docs) {
       return fetch(cfg.applyEndpoint, {
         method: "POST",
-        body: JSON.stringify({ reference: reference, submitted_at: new Date().toISOString(), page: location.href, fields: fields, signature: signaturePng(), files: docs })
+        body: JSON.stringify({ reference: reference, lang: ES ? "es" : "en", submitted_at: new Date().toISOString(), page: location.href, fields: fields, signature: signaturePng(), files: docs })
       });
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (!res || !res.ok) throw new Error(res && res.error || "Server error");
@@ -201,8 +203,8 @@
       nav.forEach(function (li) { li.classList.remove("is-current"); li.classList.add("is-done"); });
       window.scrollTo({ top: done.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
     }).catch(function () {
-      submit.disabled = false; back.disabled = false; submit.textContent = "Submit application";
-      err.textContent = "We couldn't send your application. Please try again, or call / WhatsApp us at " + (cfg.phone || "") + ".";
+      submit.disabled = false; back.disabled = false; submit.textContent = T("Submit application", "Enviar solicitud");
+      err.textContent = T("We couldn't send your application. Please try again, or call / WhatsApp us at ", "No pudimos enviar su solicitud. Intente de nuevo, o llámenos / escríbanos por WhatsApp al ") + (cfg.phone || "") + ".";
     });
   });
 

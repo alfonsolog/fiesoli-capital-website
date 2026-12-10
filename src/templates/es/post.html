@@ -1,0 +1,30 @@
+<main id="main">
+<article class="post">
+  <header class="doc-hero post-hero">
+    <div class="wrap wrap--narrow">
+      <a class="post__back" href="/es/blog/">← Todos los artículos</a>
+      <span class="chip chip--dark">{{category}}</span>
+      <h1 class="h">{{post_title}}</h1>
+      <p class="post__meta"><time datetime="{{date}}">{{date_human}}</time> · {{read_time}} min de lectura · Fiesoli Capital</p>
+    </div>
+  </header>
+  <div class="doc wrap wrap--narrow post__body">
+    {{content}}
+    <aside class="post-cta">
+      <img src="/assets/img/emblem.webp" alt="" width="56" height="68">
+      <div>
+        <b>Vea para qué califica su negocio</b>
+        <span>Capital de trabajo de $5K a $5M. Sin consulta dura de crédito para aplicar.</span>
+      </div>
+      <a class="btn btn--gold" href="/es/apply.html">Aplicar ahora</a>
+    </aside>
+    <p class="fine">Este artículo es solo informativo y no constituye asesoría financiera, legal ni fiscal. La aprobación y los montos de financiamiento varían según el desempeño del negocio.</p>
+  </div>
+</article>
+<section class="section section--mist">
+  <div class="wrap">
+    <div class="section__head"><h2 class="h">Siga leyendo</h2></div>
+    <div class="posts">{{related_cards}}</div>
+  </div>
+</section>
+</main>

@@ -7,6 +7,10 @@ content/blog/*.md  -> /blog/<slug>.html (front matter: title, date, description,
 blog index         -> /blog/index.html
 sitemap            -> /sitemap.xml
 
+Spanish: src/pages/es/*.html -> /es/..., content/blog/es/*.md -> /es/blog/<slug>.html.
+Partials in src/partials/es/ override the English ones for Spanish pages.
+Give each page `alt:` (the other language's path) so the EN/ES switch and hreflang tags work.
+
 Usage:  python3 scripts/build.py          (no dependencies, Python 3.8+)
 To publish a blog post: add content/blog/YYYY-MM-DD-slug.md, run this script, commit, push.
 """
@@ -37,6 +41,23 @@ INDUSTRIES = [
 ]
 
 
+INDUSTRIES_ES = [
+    "Restaurantes y comida", "Construcción", "Transporte y camiones", "Comercio minorista", "Salud",
+    "Taller mecánico", "Belleza y salones", "Comercio electrónico", "Manufactura",
+    "Servicios profesionales", "Bienes raíces", "Mayoreo y distribución",
+]
+MONTHS_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+             "septiembre", "octubre", "noviembre", "diciembre"]
+TEXT = {
+    "en": {"prefix": "", "read": "min read", "more": "Read article →",
+           "blog_title": "Business Funding Blog | Fiesoli Capital",
+           "blog_desc": "Guides on working capital, business credit, equipment financing and running a stronger small business."},
+    "es": {"prefix": "/es", "read": "min de lectura", "more": "Leer artículo →",
+           "blog_title": "Blog de financiamiento para negocios | Fiesoli Capital",
+           "blog_desc": "Guías sobre capital de trabajo, crédito comercial, financiamiento de equipos y cómo fortalecer su pequeño negocio."},
+}
+
+
 def read_front_matter(text):
     meta, body = {}, text
     if text.startswith("---"):
@@ -48,17 +69,30 @@ def read_front_matter(text):
     return meta, body.lstrip("\n")
 
 
-def partial(name):
+def partial(name, lang="en"):
+    local = SRC / "partials" / lang / f"{name}.html"
+    if lang != "en" and local.exists():
+        return local.read_text()
     return (SRC / "partials" / f"{name}.html").read_text()
 
 
 def render(tpl, ctx):
-    tpl = re.sub(r"\{\{>\s*(\w+)\s*\}\}", lambda m: partial(m.group(1)), tpl)
+    lang = ctx.get("lang", "en")
+    tpl = re.sub(r"\{\{>\s*(\w+)\s*\}\}", lambda m: partial(m.group(1), lang), tpl)
     return re.sub(r"\{\{(\w+)\}\}", lambda m: str(ctx.get(m.group(1), "")), tpl)
 
 
 def page(body, meta):
+    lang = meta.get("lang", "en")
+    path = meta.get("path", "/")
+    alt = meta.get("alt", "/es/" if lang == "en" else "/")
+    en_path, es_path = (path, alt) if lang == "en" else (alt, path)
+    hreflang = (f'<link rel="alternate" hreflang="en" href="{SITE}{en_path}">'
+                f'<link rel="alternate" hreflang="es" href="{SITE}{es_path}">'
+                f'<link rel="alternate" hreflang="x-default" href="{SITE}{en_path}">')
     ctx = {
+        "lang": lang, "alt": alt, "hreflang": hreflang,
+        "og_locale": "es_US" if lang == "es" else "en_US",
         "title": html.escape(meta.get("title", "Fiesoli Capital"), quote=True),
         "description": html.escape(meta.get("description", ""), quote=True),
         "path": meta.get("path", "/"),
@@ -68,7 +102,7 @@ def page(body, meta):
         "extra_scripts": meta.get("extra_scripts", "").replace("{{version}}", VERSION),
         "version": VERSION,
     }
-    full = partial("head") + partial("header") + body + partial("footer")
+    full = partial("head", lang) + partial("header", lang) + body + partial("footer", lang)
     return render(full, {**ctx, **meta.get("ctx", {})})
 
 
@@ -130,25 +164,29 @@ def markdown(md):
     return "\n".join(out)
 
 
-def human_date(d):
+def human_date(d, lang="en"):
+    if lang == "es":
+        return f"{d.day} de {MONTHS_ES[d.month - 1]} de {d.year}"
     return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 
-def card(p):
+def card(p, lang="en"):
+    t = TEXT[lang]
     return (
-        f'<a class="post-card" href="/blog/{p["slug"]}.html">'
+        f'<a class="post-card" href="{t["prefix"]}/blog/{p["slug"]}.html">'
         f'<span class="post-card__cat">{html.escape(p["category"])}</span>'
         f'<h3>{html.escape(p["title"])}</h3>'
         f'<p>{html.escape(p["description"])}</p>'
-        f'<span class="post-card__meta">{human_date(p["date"])} · {p["read_time"]} min read</span>'
-        f'<span class="post-card__more">Read article →</span></a>'
+        f'<span class="post-card__meta">{human_date(p["date"], lang)} · {p["read_time"]} {t["read"]}</span>'
+        f'<span class="post-card__more">{t["more"]}</span></a>'
     )
 
 
-def load_posts():
+def load_posts(lang="en"):
     posts = []
     today = dt.date.today()
-    for f in sorted((ROOT / "content" / "blog").glob("*.md")):
+    folder = ROOT / "content" / "blog" / ("es" if lang == "es" else "")
+    for f in sorted(folder.glob("*.md")):
         meta, body = read_front_matter(f.read_text())
         m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)\.md$", f.name)
         if not m:
@@ -168,14 +206,14 @@ def load_posts():
     return posts
 
 
-def industries_html(row):
+def industries_html(row, apply_href="/apply.html"):
     # 4 copies: the first is the real list, the rest are visual duplicates for the seamless marquee loop
     out = []
     for i, (n, d) in enumerate(row * 4):
         dup = i >= len(row)
         attrs = ' class="dup" aria-hidden="true"' if dup else ""
         tab = ' tabindex="-1"' if dup else ""
-        out.append(f'<li{attrs}><a href="/apply.html"{tab}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>{html.escape(n)}</a></li>')
+        out.append(f'<li{attrs}><a href="{apply_href}"{tab}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>{html.escape(n)}</a></li>')
     return "".join(out)
 
 
@@ -189,60 +227,77 @@ def main():
         written.append(rel)
 
     half = len(INDUSTRIES) // 2
-    row_a, row_b = INDUSTRIES[:half], INDUSTRIES[half:]
-    page_ctx = {
-        # each row repeated so the CSS marquee can loop seamlessly
-        "industries_a": industries_html(row_a),
-        "industries_b": industries_html(row_b),
+    ctx_by_lang = {
+        "en": {
+            # each row repeated so the CSS marquee can loop seamlessly
+            "industries_a": industries_html(INDUSTRIES[:half]),
+            "industries_b": industries_html(INDUSTRIES[half:]),
+        },
+        "es": {
+            "industries_a": industries_html([(n, d) for n, (_, d) in zip(INDUSTRIES_ES[:half], INDUSTRIES[:half])], "/es/apply.html"),
+            "industries_b": industries_html([(n, d) for n, (_, d) in zip(INDUSTRIES_ES[half:], INDUSTRIES[half:])], "/es/apply.html"),
+        },
     }
 
-    for f in sorted((SRC / "pages").glob("*.html")):
-        meta, body = read_front_matter(f.read_text())
-        meta["ctx"] = page_ctx
-        write(meta["out"], page(body, meta))
+    page_urls = []
+    for lang, folder in (("en", SRC / "pages"), ("es", SRC / "pages" / "es")):
+        for f in sorted(folder.glob("*.html")):
+            meta, body = read_front_matter(f.read_text())
+            meta.setdefault("lang", lang)
+            meta["ctx"] = ctx_by_lang[lang]
+            write(meta["out"], page(body, meta))
+            page_urls.append(meta["path"])
 
-    posts = load_posts()
-    blog_tpl = (SRC / "templates" / "blog.html").read_text()
-    write("blog/index.html", page(blog_tpl, {
-        "title": "Business Funding Blog | Fiesoli Capital",
-        "description": "Guides on working capital, business credit, equipment financing and running a stronger small business.",
-        "path": "/blog/", "body_class": "page-blog",
-        "ctx": {"post_cards": "".join(card(p) for p in posts)},
-    }))
-
-    post_tpl = (SRC / "templates" / "post.html").read_text()
-    for p in posts:
-        related = [q for q in posts if q["slug"] != p["slug"]][:3]
-        ld = json.dumps({
-            "@context": "https://schema.org", "@type": "BlogPosting",
-            "headline": p["title"], "description": p["description"],
-            "datePublished": p["date"].isoformat(),
-            "author": {"@type": "Organization", "name": "Fiesoli Capital"},
-            "publisher": {"@type": "Organization", "name": "Fiesoli Capital",
-                          "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/logo.png"}},
-            "mainEntityOfPage": f"{SITE}/blog/{p['slug']}.html",
-        })
-        write(f"blog/{p['slug']}.html", page(post_tpl, {
-            "title": f"{p['title']} | Fiesoli Capital",
-            "description": p["description"], "path": f"/blog/{p['slug']}.html",
-            "og_type": "article", "body_class": "page-post",
-            "extra_head": f'<script type="application/ld+json">{ld}</script>',
-            "ctx": {
-                "post_title": html.escape(p["title"]), "category": html.escape(p["category"]),
-                "date": p["date"].isoformat(), "date_human": human_date(p["date"]),
-                "read_time": p["read_time"], "content": markdown(p["body"]),
-                "related_cards": "".join(card(q) for q in related),
-            },
+    posts_by_lang = {lang: load_posts(lang) for lang in ("en", "es")}
+    slugs = {lang: {p["slug"] for p in ps} for lang, ps in posts_by_lang.items()}
+    post_urls = []
+    for lang, posts in posts_by_lang.items():
+        t, other = TEXT[lang], ("es" if lang == "en" else "en")
+        o = TEXT[other]
+        tdir = SRC / "templates" / ("es" if lang == "es" else "")
+        write(f"{t['prefix'].lstrip('/')}/blog/index.html".lstrip("/"), page((tdir / "blog.html").read_text(), {
+            "title": t["blog_title"], "description": t["blog_desc"], "lang": lang,
+            "path": f"{t['prefix']}/blog/", "alt": f"{o['prefix']}/blog/", "body_class": "page-blog",
+            "ctx": {"post_cards": "".join(card(p, lang) for p in posts)},
         }))
+        post_urls.append(f"{t['prefix']}/blog/")
 
-    urls = ["/", "/apply.html", "/blog/", "/privacy.html"] + [f"/blog/{p['slug']}.html" for p in posts]
+        post_tpl = (tdir / "post.html").read_text()
+        for p in posts:
+            related = [q for q in posts if q["slug"] != p["slug"]][:3]
+            url = f"{t['prefix']}/blog/{p['slug']}.html"
+            alt = f"{o['prefix']}/blog/{p['slug']}.html" if p["slug"] in slugs[other] else f"{o['prefix']}/blog/"
+            ld = json.dumps({
+                "@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": lang,
+                "headline": p["title"], "description": p["description"],
+                "datePublished": p["date"].isoformat(),
+                "author": {"@type": "Organization", "name": "Fiesoli Capital"},
+                "publisher": {"@type": "Organization", "name": "Fiesoli Capital",
+                              "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/logo.png"}},
+                "mainEntityOfPage": f"{SITE}{url}",
+            }, ensure_ascii=False)
+            write(url.lstrip("/"), page(post_tpl, {
+                "title": f"{p['title']} | Fiesoli Capital", "lang": lang, "alt": alt,
+                "description": p["description"], "path": url,
+                "og_type": "article", "body_class": "page-post",
+                "extra_head": f'<script type="application/ld+json">{ld}</script>',
+                "ctx": {
+                    "post_title": html.escape(p["title"]), "category": html.escape(p["category"]),
+                    "date": p["date"].isoformat(), "date_human": human_date(p["date"], lang),
+                    "read_time": p["read_time"], "content": markdown(p["body"]),
+                    "related_cards": "".join(card(q, lang) for q in related),
+                },
+            }))
+            post_urls.append(url)
+
+    urls = page_urls + post_urls
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f"  <url><loc>{SITE}{u}</loc></url>" for u in urls]
     sitemap.append("</urlset>")
     write("sitemap.xml", "\n".join(sitemap) + "\n")
 
-    print(f"Built {len(written)} files ({len(posts)} blog posts):")
+    print(f"Built {len(written)} files ({len(posts_by_lang['en'])} EN + {len(posts_by_lang['es'])} ES blog posts):")
     for w in written:
         print("  " + w)
 
