@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://www.fiesolicapital.com"
-VERSION = dt.date.today().strftime("%Y%m%d")
+VERSION = dt.datetime.now().strftime("%Y%m%d%H%M")  # cache-busting stamp, changes every build
 
 INDUSTRIES = [
     ("Restaurants & food", "M7 3v8a2 2 0 0 0 4 0V3M9 3v18M16 21V3c-2 1.5-3 4-3 8h3"),
