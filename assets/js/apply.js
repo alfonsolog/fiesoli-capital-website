@@ -139,12 +139,6 @@
       li.appendChild(label); li.appendChild(rm); ul.appendChild(li);
     });
     if (files[name].length) box.classList.remove("is-invalid");
-    var note = box.querySelector(".drop__count");
-    if (!note) { note = document.createElement("p"); note.className = "drop__count"; box.appendChild(note); }
-    var n = files[name].length;
-    note.textContent = n && box.querySelector("input").multiple
-      ? T(n + (n === 1 ? " file added" : " files added") + " — you can add more.", n + (n === 1 ? " archivo agregado" : " archivos agregados") + " — puede agregar más.")
-      : "";
   }
   function addFiles(name, list, multiple) {
     var added = Array.prototype.slice.call(list).filter(function (f) { return /pdf|image/.test(f.type) || /\.(pdf|jpe?g|png|heic)$/i.test(f.name); });
