@@ -10,7 +10,7 @@
   if (!form) return;
 
   var STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","PR"];
-  var MAX_TOTAL = 20 * 1024 * 1024;
+  var MAX_TOTAL = 30 * 1024 * 1024;
   var steps = form.querySelectorAll(".appstep");
   var nav = document.querySelectorAll("#steps-nav li");
   var bar = document.getElementById("appform-bar");
@@ -27,6 +27,29 @@
     s.innerHTML = '<option value="">' + T("Select…", "Seleccione…") + '</option>' + STATES.map(function (x) { return "<option>" + x + "</option>"; }).join("");
   });
   var d = new Date();
+  /* Business start: month + year */
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  form.querySelectorAll("[data-months]").forEach(function (s) {
+    s.innerHTML = '<option value="">' + T("Month", "Mes") + '</option>' + MONTHS.map(function (m, i) { return '<option value="' + m + '">' + (ES ? MESES[i] : m) + "</option>"; }).join("");
+  });
+  form.querySelectorAll("[data-years]").forEach(function (s) {
+    var html = '<option value="">' + T("Year", "Año") + '</option>';
+    for (var y = d.getFullYear(); y >= 1950; y--) html += "<option>" + y + "</option>";
+    s.innerHTML = html;
+  });
+  function startMonths() { // months in business, or null
+    var m = MONTHS.indexOf(form.business_start_month.value), y = Number(form.business_start_year.value);
+    if (m < 0 || !y) return null;
+    return (d.getFullYear() - y) * 12 + (d.getMonth() - m);
+  }
+  function syncTib() { // suggest "time in business" on step 3 from the start date
+    var n = startMonths(); if (n === null || n < 0) return;
+    var v = n < 6 ? "3–6 months" : n < 12 ? "6–12 months" : n < 24 ? "1–2 years" : n < 36 ? "2–3 years" : "3+ years";
+    Array.prototype.forEach.call(form.time_in_business.options, function (o, i) { if (o.value === v) form.time_in_business.selectedIndex = i; });
+  }
+  form.business_start_year.addEventListener("change", syncTib);
+  form.business_start_month.addEventListener("change", syncTib);
   var today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   form.signature_date.value = today;
 
@@ -73,6 +96,7 @@
       if (ok && f.dataset.min) { var n = Number(digits(f.value)); ok = n >= Number(f.dataset.min) && n <= Number(f.dataset.max); }
       if (ok && f.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value);
       if (ok && f.dataset.mask === "phone") ok = digits(f.value).length === 10;
+      if (ok && (f.name === "business_start_month" || f.name === "business_start_year")) ok = startMonths() === null || startMonths() >= 0;
       var holder = f.type === "radio" ? f.closest(".achoice") : f;
       holder.classList.toggle("is-invalid", !ok);
       if (!ok) bad.push(f);
@@ -115,13 +139,19 @@
       li.appendChild(label); li.appendChild(rm); ul.appendChild(li);
     });
     if (files[name].length) box.classList.remove("is-invalid");
+    var note = box.querySelector(".drop__count");
+    if (!note) { note = document.createElement("p"); note.className = "drop__count"; box.appendChild(note); }
+    var n = files[name].length;
+    note.textContent = n && box.querySelector("input").multiple
+      ? T(n + (n === 1 ? " file added" : " files added") + " — you can add more.", n + (n === 1 ? " archivo agregado" : " archivos agregados") + " — puede agregar más.")
+      : "";
   }
   function addFiles(name, list, multiple) {
     var added = Array.prototype.slice.call(list).filter(function (f) { return /pdf|image/.test(f.type) || /\.(pdf|jpe?g|png|heic)$/i.test(f.name); });
     files[name] = multiple ? files[name].concat(added) : added.slice(0, 1);
     if (totalSize() > MAX_TOTAL) {
       files[name] = files[name].slice(0, files[name].length - added.length);
-      err.textContent = T("Files are too large. Keep the total under 20 MB, or email large statements to ", "Los archivos son muy grandes. Mantenga el total por debajo de 20 MB, o envíe los estados de cuenta grandes por correo a ") + (cfg.email || "") + ".";
+      err.textContent = T("Files are too large. Keep the total under 30 MB, or email large statements to ", "Los archivos son muy grandes. Mantenga el total por debajo de 30 MB, o envíe los estados de cuenta grandes por correo a ") + (cfg.email || "") + ".";
     } else { err.textContent = ""; }
     renderFiles(name);
   }
@@ -184,6 +214,8 @@
     var fields = {};
     new FormData(form).forEach(function (v, k) { if (typeof v === "string" && k !== "website") fields[k] = v; });
     fields.authorization = form.authorization.checked ? "Accepted" : "";
+    fields.business_start = fields.business_start_month + " " + fields.business_start_year;
+    delete fields.business_start_month; delete fields.business_start_year;
     var reference = ref();
     var list = [];
     Object.keys(files).forEach(function (k) { files[k].forEach(function (f) { f._field = k; list.push(f); }); });

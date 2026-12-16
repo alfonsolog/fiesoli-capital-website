@@ -32,7 +32,7 @@ extra_scripts: <script src="/assets/js/apply.js?v={{version}}"></script>
       <div class="apply-card apply-card--light">
         <h2 class="h">Have these ready</h2>
         <ul class="reqs reqs--compact">
-          <li>Last 3–4 business bank statements</li>
+          <li>Last 3–5 business bank statements</li>
           <li>Driver license or passport</li>
           <li>Business EIN</li>
           <li>Voided check (optional)</li>
@@ -69,6 +69,13 @@ extra_scripts: <script src="/assets/js/apply.js?v={{version}}"></script>
               <select name="industry" required>
                 <option value="">Select…</option><option>Restaurant &amp; food</option><option>Construction</option><option>Trucking &amp; transport</option><option>Retail</option><option>Healthcare</option><option>Auto repair</option><option>Beauty &amp; salons</option><option>E-commerce</option><option>Manufacturing</option><option>Professional services</option><option>Real estate</option><option>Wholesale &amp; distribution</option><option>Other</option>
               </select></label>
+            <div class="span2 astart">
+              <span id="start-l">When did you start the business? <em>*</em></span>
+              <div class="astart__row">
+                <select name="business_start_month" required data-months aria-label="Month the business started"></select>
+                <select name="business_start_year" required data-years aria-label="Year the business started"></select>
+              </div>
+            </div>
           </div>
         </fieldset>
 
@@ -114,27 +121,27 @@ extra_scripts: <script src="/assets/js/apply.js?v={{version}}"></script>
         <fieldset class="appstep" data-step="4">
           <legend class="h">Document upload</legend>
           <div class="drop" data-drop="bank_statements">
-            <span class="drop__label">Last 3–4 bank statements <em>*</em></span>
+            <span class="drop__label">Last 3–5 business bank statements <em>*</em> <small>— upload all of them here, one file per month is fine</small></span>
             <label class="drop__zone"><input type="file" name="bank_statements" accept=".pdf,image/*" multiple data-required>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
-              <b>Browse files</b><span>or drag and drop · PDF or images</span></label>
+              <b>Browse files</b><span>Select several at once, or add them one by one · PDF or images</span></label>
             <ul class="drop__files"></ul>
           </div>
           <div class="drop" data-drop="id_document">
-            <span class="drop__label">Driver license / passport <em>*</em></span>
-            <label class="drop__zone"><input type="file" name="id_document" accept=".pdf,image/*" data-required>
+            <span class="drop__label">Driver license / passport <em>*</em> <small>— front and back</small></span>
+            <label class="drop__zone"><input type="file" name="id_document" accept=".pdf,image/*" multiple data-required>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
               <b>Browse files</b><span>or drag and drop · PDF or image</span></label>
             <ul class="drop__files"></ul>
           </div>
           <div class="drop" data-drop="voided_check">
             <span class="drop__label">Voided check <small>(optional)</small></span>
-            <label class="drop__zone"><input type="file" name="voided_check" accept=".pdf,image/*">
+            <label class="drop__zone"><input type="file" name="voided_check" accept=".pdf,image/*" multiple>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9a4.5 4.5 0 0 1 0 9M12 12v9M9 15l3-3 3 3"/></svg>
               <b>Browse files</b><span>or drag and drop · PDF or image</span></label>
             <ul class="drop__files"></ul>
           </div>
-          <p class="fine">Up to 20 MB in total.</p>
+          <p class="fine">Up to 30 MB in total.</p>
 
           <div class="agrid">
             <div class="span2 sig">

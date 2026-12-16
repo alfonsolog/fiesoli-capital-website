@@ -518,3 +518,7 @@ a.ccard:hover { color: var(--ink); transform: translateY(-2px); box-shadow: 0 0 
   .nav__phone { padding: 8px; border-radius: 999px; box-shadow: 0 0 0 1px var(--line); }
 }
 html[lang="es"] .hero__title { font-size: clamp(34px, 4.3vw, 56px); }
+.astart { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }
+.astart__row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+.drop__label small { font-weight: 500; }
+.drop__count { margin: 0; font-size: 13px; font-weight: 700; color: var(--olive-text); }

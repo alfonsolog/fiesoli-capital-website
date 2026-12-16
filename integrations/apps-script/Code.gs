@@ -20,7 +20,7 @@ var SECTIONS = [
   ["Business information", [
     ["legal_business_name", "Legal business name"], ["dba", "DBA"], ["business_address", "Business address"],
     ["business_city", "City"], ["business_state", "State"], ["business_zip", "ZIP"],
-    ["business_phone", "Business phone"], ["business_email", "Business email"], ["ein", "EIN"], ["industry", "Industry"]]],
+    ["business_phone", "Business phone"], ["business_email", "Business email"], ["ein", "EIN"], ["industry", "Industry"], ["business_start", "Business started"]]],
   ["Owner information", [
     ["owner_name", "Full name (owner)"], ["owner_dob", "Date of birth"], ["owner_ssn", "SSN / ITIN"],
     ["owner_ownership", "Ownership %"], ["owner_address", "Home address"], ["owner_phone", "Phone"], ["owner_email", "Email"]]],
@@ -72,7 +72,7 @@ function doPost(e) {
       '<h2 style="margin:0 0 8px">New funding application</h2>' +
       '<p style="margin:0 0 16px;color:#4B5640">Reference <b>' + esc_(ref) + "</b>" + (es ? ' · <b style="color:#8A6512">Applied in SPANISH — reply in Spanish</b>' : "") + "</p>" +
       row_("Business", business) + row_("Owner", f.owner_name) + row_("Amount required", "$" + (f.amount_required || "")) +
-      row_("Monthly revenue", "$" + (f.monthly_revenue || "")) + row_("Time in business", f.time_in_business) +
+      row_("Monthly revenue", "$" + (f.monthly_revenue || "")) + row_("Time in business", f.time_in_business + (f.business_start ? " (since " + f.business_start + ")" : "")) +
       row_("Industry", f.industry) + row_("Phone", f.owner_phone) + row_("Email", f.owner_email) +
       row_("SSN / ITIN", ssn ? "***-**-" + ssn.slice(-4) + " (full number in the PDF)" : "") +
       '<p style="margin-top:16px">The full application PDF and documents are attached and saved in Google Drive: <a href="' + folder.getUrl() + '">' + esc_(folder.getName()) + "</a></p>" +

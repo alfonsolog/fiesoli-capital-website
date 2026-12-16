@@ -59,7 +59,7 @@ and the applicant gets a Spanish confirmation. UI text in `assets/js/*.js` switc
 All "Apply now" buttons go to `/apply.html`, a native 4-step application (business, owner,
 financials, documents + signature) built from the old Jotform fields.
 
-On submit the browser sends the answers, the uploaded documents (20 MB max) and the
+On submit the browser sends the answers, the uploaded documents (30 MB max; anything over the 22 MB email limit is saved to Drive and linked in the email) and the
 signature to a Google Apps Script web app (`integrations/apps-script/Code.gs`) that:
 
 1. builds a branded PDF of the application,
