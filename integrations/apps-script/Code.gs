@@ -20,14 +20,14 @@ var SECTIONS = [
   ["Business information", [
     ["legal_business_name", "Legal business name"], ["dba", "DBA"], ["business_address", "Business address"],
     ["business_city", "City"], ["business_state", "State"], ["business_zip", "ZIP"],
-    ["business_phone", "Business phone"], ["business_email", "Business email"], ["ein", "EIN"], ["industry", "Industry"], ["business_start", "Business started"]]],
+    ["business_phone", "Business phone"], ["business_email", "Business email"], ["ein", "EIN"], ["industry", "Industry"], ["business_start", "Business started (MM/YYYY)"]]],
   ["Owner information", [
-    ["owner_name", "Full name (owner)"], ["owner_dob", "Date of birth"], ["owner_ssn", "SSN / ITIN"],
+    ["owner_name", "Full name (owner)"], ["owner_dob", "Date of birth (MM/DD/YYYY)"], ["owner_ssn", "SSN / ITIN"],
     ["owner_ownership", "Ownership %"], ["owner_address", "Home address"], ["owner_phone", "Phone"], ["owner_email", "Email"]]],
   ["Business financial information", [
     ["monthly_revenue", "Monthly revenue ($)"], ["amount_required", "Amount required ($)"], ["time_in_business", "Time in business"],
     ["bank_name", "Business bank name"], ["bank_active", "Active business bank account"]]],
-  ["Authorization", [["signature_date", "Signature date"], ["authorization", "Credit & contact authorization"]]]
+  ["Authorization", [["signature_date", "Signature date (MM/DD/YYYY)"], ["authorization", "Credit & contact authorization"]]]
 ];
 var FILE_LABELS = { bank_statements: "Bank statement", id_document: "Driver license / passport", voided_check: "Voided check" };
 
@@ -126,7 +126,7 @@ function applicationHtml_(f, body, ref, docs) {
     var img = UrlFetchApp.fetch(LOGO_URL).getBlob();
     logo = '<img src="data:image/png;base64,' + Utilities.base64Encode(img.getBytes()) + '" style="height:70px">';
   } catch (e) { logo = '<b style="font-size:20px">FIESOLI CAPITAL</b>'; }
-  var submitted = Utilities.formatDate(new Date(body.submitted_at || new Date()), "America/New_York", "MMMM d, yyyy 'at' h:mm a 'ET'");
+  var submitted = Utilities.formatDate(new Date(body.submitted_at || new Date()), "America/New_York", "MM/dd/yyyy 'at' h:mm a 'ET'");
   var h = '<html><head><style>' +
     'body{font-family:Arial,Helvetica,sans-serif;color:#17210A;font-size:11pt;margin:28px}' +
     '.top{display:block;border-bottom:3px solid #C99A2C;padding-bottom:12px;margin-bottom:18px}' +

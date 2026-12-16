@@ -52,6 +52,12 @@
   form.business_start_month.addEventListener("change", syncTib);
   var today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   form.signature_date.value = today;
+  /* Date fields: open the calendar on click; birth date can't be in the future */
+  form.owner_dob.max = today;
+  form.querySelectorAll('input[type="date"]').forEach(function (inp) {
+    inp.addEventListener("click", function () { try { if (inp.showPicker) inp.showPicker(); } catch (e) {} });
+  });
+  function usDate(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? m[2] + "/" + m[3] + "/" + m[1] : v; } // MM/DD/YYYY
 
   /* Prefill from the qualify tool: /apply.html?amount=100000&tib=6–12 months */
   var qs = new URLSearchParams(location.search);
@@ -208,7 +214,9 @@
     var fields = {};
     new FormData(form).forEach(function (v, k) { if (typeof v === "string" && k !== "website") fields[k] = v; });
     fields.authorization = form.authorization.checked ? "Accepted" : "";
-    fields.business_start = fields.business_start_month + " " + fields.business_start_year;
+    fields.business_start = String(MONTHS.indexOf(fields.business_start_month) + 1).padStart(2, "0") + "/" + fields.business_start_year; // MM/YYYY
+    fields.owner_dob = usDate(fields.owner_dob);
+    fields.signature_date = usDate(fields.signature_date);
     delete fields.business_start_month; delete fields.business_start_year;
     var reference = ref();
     var list = [];

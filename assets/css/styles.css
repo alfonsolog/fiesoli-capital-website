@@ -522,3 +522,13 @@ html[lang="es"] .hero__title { font-size: clamp(34px, 4.3vw, 56px); }
 .astart__row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
 .drop__label small { font-weight: 500; }
 .drop__count { margin: 0; font-size: 13px; font-weight: 700; color: var(--olive-text); }
+/* More loan programs (WhatsApp) */
+.more-programs { margin-top: 44px; }
+.more-programs__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px; }
+.more-programs__head .h { font-size: clamp(22px, 2.2vw, 28px); margin: 0; }
+.more-programs__head p { margin: 0; color: var(--muted); max-width: 560px; }
+.cards--3 { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.card .card__wa { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; font-weight: 800; }
+/* Date pickers: make the calendar obvious */
+.agrid input[type="date"] { cursor: pointer; }
+.agrid input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .85; padding: 4px; border-radius: 6px; background-color: var(--mist); }
